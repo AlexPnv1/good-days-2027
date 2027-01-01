@@ -1,4 +1,4 @@
-const key='gooddays-1798830770037'
+const key='gooddays-1798831577250'
 self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(
   ['./','./icon.png','./app.webmanifest'].map(path=>new Request(path,{cache:'reload'}))
 )).then(()=>self.skipWaiting()))
@@ -7,7 +7,7 @@ self.onactivate=e=>e.waitUntil((async()=>{
   for(const old of await caches.keys())if(old.startsWith('gooddays-')&&old!==key)await caches.delete(old)
 })())
 self.onfetch=e=>{
-  if(e.request.method!=='GET')return
+  if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return
   const url=new URL(e.request.url)
   url.search=''
   if(e.request.mode==='navigate' && [self.registration.scope,self.registration.scope+'index.html'].includes(url.href)){
